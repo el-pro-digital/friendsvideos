@@ -114,6 +114,9 @@
             justify-content: center;
             text-align: center;
             padding: 120px 20px 80px;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .hero-content {
@@ -320,6 +323,9 @@
             overflow: hidden;
             height: 300px;
             border: 1px solid var(--border-gold);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
         .portfolio-item img {
@@ -327,10 +333,39 @@
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s ease;
+            pointer-events: none;
+            -webkit-user-drag: none;
         }
 
         .portfolio-item:hover img {
             transform: scale(1.08);
+        }
+
+        /* Subtle diagonal watermark across photos */
+        .portfolio-item::before {
+            content: "Friend's Video's   •   Friend's Video's   •   Friend's Video's";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 180%;
+            text-align: center;
+            transform: translate(-50%, -50%) rotate(-24deg);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.24);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Transparent shield layer over image to block direct image menu */
+        .image-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: transparent;
         }
 
         .portfolio-overlay {
@@ -341,6 +376,8 @@
             flex-direction: column;
             justify-content: flex-end;
             padding: 22px;
+            z-index: 4;
+            pointer-events: none;
         }
 
         .portfolio-overlay span {
@@ -674,28 +711,32 @@
         </div>
         <div class="portfolio-grid">
             <div class="portfolio-item">
-                <img src="001.jpg" alt="Grand Traditional Wedding Moments">
+                <img src="001.jpg" alt="Grand Traditional Wedding Moments" draggable="false">
+                <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Wedding</span>
                     <h4>Grand Traditional Moments</h4>
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="002.jpg" alt="Puberty Ceremony Portrait">
+                <img src="002.jpg" alt="Puberty Ceremony Portrait" draggable="false">
+                <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Ceremony</span>
                     <h4>Traditional Portrait Moments</h4>
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="003.jpg" alt="Candid Portrait Shoot">
+                <img src="003.jpg" alt="Candid Portrait Shoot" draggable="false">
+                <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Candid</span>
                     <h4>Graceful Candid Portraits</h4>
                 </div>
             </div>
             <div class="portfolio-item">
-                <img src="004.jpg" alt="Family Celebration & Puberty Ceremony">
+                <img src="004.jpg" alt="Family Celebration & Puberty Ceremony" draggable="false">
+                <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Family & Function</span>
                     <h4>Cherished Family Celebrations</h4>
@@ -837,6 +878,25 @@
         function toggleMenu() {
             document.getElementById('navLinks').classList.toggle('active');
         }
+
+        // Block right-click & image dragging on portfolio photos and hero
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest('.portfolio-item') || e.target.closest('.hero')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.tagName === 'IMG' || e.target.closest('.portfolio-item')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('copy', function (e) {
+            if (e.target.closest('.portfolio-item') || e.target.closest('.hero')) {
+                e.preventDefault();
+            }
+        });
 
         function sendToWhatsApp(e) {
             e.preventDefault();
