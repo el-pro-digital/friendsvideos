@@ -326,38 +326,30 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
+            cursor: zoom-in;
+            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+            z-index: 1;
         }
 
         .portfolio-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
             pointer-events: none;
             -webkit-user-drag: none;
         }
 
-        .portfolio-item:hover img {
-            transform: scale(1.08);
+        /* Mouse padathin meedhu pogum podhu zoom aagum */
+        .portfolio-item:hover {
+            transform: scale(1.12);
+            z-index: 20;
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.35);
         }
 
-        /* Subtle diagonal watermark across photos */
-        .portfolio-item::before {
-            content: "Friend's Video's   •   Friend's Video's   •   Friend's Video's";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 180%;
-            text-align: center;
-            transform: translate(-50%, -50%) rotate(-24deg);
-            font-family: 'Cinzel', serif;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: rgba(255, 255, 255, 0.24);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-            pointer-events: none;
-            z-index: 2;
+        .portfolio-item:hover img {
+            transform: scale(1.08);
         }
 
         /* Transparent shield layer over image to block direct image menu */
@@ -391,6 +383,91 @@
             color: #fff;
             font-size: 1.15rem;
             margin-top: 4px;
+        }
+
+        /* Fullscreen Lightbox Modal with X Button */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 6, 8, 0.94);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 88vh;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+            transform: scale(0.95);
+            animation: zoomInModal 0.3s ease forwards;
+        }
+
+        @keyframes zoomInModal {
+            to { transform: scale(1); }
+        }
+
+        .lightbox-content img {
+            display: block;
+            max-width: 90vw;
+            max-height: 82vh;
+            object-fit: contain;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        .lightbox-caption {
+            background: #141418;
+            color: var(--gold-light);
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 22px;
+            right: 28px;
+            width: 46px;
+            height: 46px;
+            background: var(--gold-primary);
+            color: #0a0a0c;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3010;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45);
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .lightbox-close:hover {
+            transform: scale(1.12) rotate(90deg);
+            background: var(--gold-light);
         }
 
         .packages-grid {
@@ -609,6 +686,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .portfolio-item:hover {
+                transform: scale(1.04);
+            }
+
             .booking-container {
                 grid-template-columns: 1fr;
                 padding: 25px;
@@ -710,7 +791,7 @@
             <div class="divider"></div>
         </div>
         <div class="portfolio-grid">
-            <div class="portfolio-item">
+            <div class="portfolio-item" onclick="openLightbox('001.jpg', 'Wedding — Grand Traditional Moments')">
                 <img src="001.jpg" alt="Grand Traditional Wedding Moments" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
@@ -718,7 +799,7 @@
                     <h4>Grand Traditional Moments</h4>
                 </div>
             </div>
-            <div class="portfolio-item">
+            <div class="portfolio-item" onclick="openLightbox('002.jpg', 'Ceremony — Traditional Portrait Moments')">
                 <img src="002.jpg" alt="Puberty Ceremony Portrait" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
@@ -726,7 +807,7 @@
                     <h4>Traditional Portrait Moments</h4>
                 </div>
             </div>
-            <div class="portfolio-item">
+            <div class="portfolio-item" onclick="openLightbox('003.jpg', 'Candid — Graceful Candid Portraits')">
                 <img src="003.jpg" alt="Candid Portrait Shoot" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
@@ -734,7 +815,7 @@
                     <h4>Graceful Candid Portraits</h4>
                 </div>
             </div>
-            <div class="portfolio-item">
+            <div class="portfolio-item" onclick="openLightbox('004.jpg', 'Family & Function — Cherished Family Celebrations')">
                 <img src="004.jpg" alt="Family Celebration & Puberty Ceremony" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
@@ -744,6 +825,15 @@
             </div>
         </div>
     </section>
+
+    <!-- Fullscreen Zoom Modal with X Button -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBg(event)">
+        <button class="lightbox-close" onclick="closeLightbox()" title="Close">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Zoomed Portfolio Photo" draggable="false">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
 
     <section id="packages">
         <div class="section-header">
@@ -879,21 +969,45 @@
             document.getElementById('navLinks').classList.toggle('active');
         }
 
-        // Block right-click & image dragging on portfolio photos and hero
+        // Lightbox open & close with X button
+        function openLightbox(imgSrc, captionText) {
+            const modal = document.getElementById('lightboxModal');
+            document.getElementById('lightboxImg').src = imgSrc;
+            document.getElementById('lightboxCaption').textContent = captionText;
+            modal.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+        }
+
+        function closeLightboxOnBg(e) {
+            if (e.target.id === 'lightboxModal') {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Block right-click & image dragging on portfolio photos, lightbox, and hero
         document.addEventListener('contextmenu', function (e) {
-            if (e.target.closest('.portfolio-item') || e.target.closest('.hero')) {
+            if (e.target.closest('.portfolio-item') || e.target.closest('.hero') || e.target.closest('.lightbox-modal')) {
                 e.preventDefault();
             }
         });
 
         document.addEventListener('dragstart', function (e) {
-            if (e.target.tagName === 'IMG' || e.target.closest('.portfolio-item')) {
+            if (e.target.tagName === 'IMG' || e.target.closest('.portfolio-item') || e.target.closest('.lightbox-modal')) {
                 e.preventDefault();
             }
         });
 
         document.addEventListener('copy', function (e) {
-            if (e.target.closest('.portfolio-item') || e.target.closest('.hero')) {
+            if (e.target.closest('.portfolio-item') || e.target.closest('.hero') || e.target.closest('.lightbox-modal')) {
                 e.preventDefault();
             }
         });
