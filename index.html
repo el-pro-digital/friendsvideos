@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Friend's Video's | Premium Photography & Videography Studio</title>
+    <meta name="description" content="4K cinematic wedding photography, candid portraits, drone cinematography, LED live walls, and event packages by Friend's Video's.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Share Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Friend's Video's | Premium Photography & Videography Studio">
+    <meta property="og:description" content="Capturing your precious moments into timeless memories with 4K cinematic films, wedding photography, and drone coverage.">
+    <meta property="og:image" content="001.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -103,6 +112,8 @@
             font-size: 1.5rem;
             color: var(--gold-primary);
             cursor: pointer;
+            background: transparent;
+            border: none;
         }
 
         .hero {
@@ -340,7 +351,6 @@
             -webkit-user-drag: none;
         }
 
-        /* Mouse padathin meedhu pogum podhu zoom aagum */
         .portfolio-item:hover {
             transform: scale(1.12);
             z-index: 20;
@@ -352,7 +362,6 @@
             transform: scale(1.08);
         }
 
-        /* Transparent shield layer over image to block direct image menu */
         .image-shield {
             position: absolute;
             inset: 0;
@@ -385,7 +394,6 @@
             margin-top: 4px;
         }
 
-        /* Fullscreen Lightbox Modal with X Button */
         .lightbox-modal {
             display: none;
             position: fixed;
@@ -704,15 +712,15 @@
             <i class="fa-solid fa-camera-retro"></i> Friend's Video's
         </a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#booking" class="nav-cta">Book Now</a></li>
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#services" onclick="closeMenu()">Services</a></li>
+            <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
+            <li><a href="#packages" onclick="closeMenu()">Packages</a></li>
+            <li><a href="#booking" class="nav-cta" onclick="closeMenu()">Book Now</a></li>
         </ul>
-        <div class="menu-toggle" onclick="toggleMenu()">
+        <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation menu">
             <i class="fa-solid fa-bars"></i>
-        </div>
+        </button>
     </header>
 
     <section class="hero" id="home">
@@ -721,7 +729,7 @@
             <h1>Capturing Your Precious Moments Into <span>Timeless Memories</span></h1>
             <p>From grand weddings and candid portraits to cinematic 4K films and drone cinematography — Friend's Video's brings elegance, emotion, and perfection to every frame.</p>
             <div class="hero-buttons">
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20would%20like%20to%20enquire%20about%20photography%20%26%20videography%20packages." target="_blank" class="btn-gold">
+                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20would%20like%20to%20enquire%20about%20photography%20%26%20videography%20packages." target="_blank" rel="noopener noreferrer" class="btn-gold">
                     <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
                 </a>
                 <a href="#portfolio" class="btn-outline">
@@ -761,25 +769,25 @@
                 <div class="service-icon"><i class="fa-solid fa-heart"></i></div>
                 <h3>Wedding Photography</h3>
                 <p>Traditional & candid wedding photography that captures every ritual, smile, and heartfelt emotion in rich detail.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Wedding%20Photography." target="_blank" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Wedding%20Photography." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="service-card">
                 <div class="service-icon"><i class="fa-solid fa-film"></i></div>
                 <h3>4K Cinematic Videography</h3>
                 <p>High-definition wedding films, teaser trailers, and highlight reels crafted with cinema-grade cameras and color grading.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%204K%20Cinematic%20Videography." target="_blank" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%204K%20Cinematic%20Videography." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="service-card">
                 <div class="service-icon"><i class="fa-solid fa-helicopter"></i></div>
                 <h3>Drone & LED Live Wall</h3>
                 <p>Breathtaking aerial drone shots and crystal-clear LED wall live streaming for grand wedding venues and receptions.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Drone%20and%20LED%20Wall." target="_blank" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Drone%20and%20LED%20Wall." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="service-card">
                 <div class="service-icon"><i class="fa-solid fa-baby"></i></div>
                 <h3>Baby & Outdoor Shoots</h3>
                 <p>Creative pre-wedding, maternity, baby shower, puberty ceremony, and birthday shoots at stunning outdoor locations.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Baby%20/%20Outdoor%20Shoots." target="_blank" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Baby%20/%20Outdoor%20Shoots." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -800,7 +808,7 @@
                 </div>
             </div>
             <div class="portfolio-item" onclick="openLightbox('002.jpg', 'Ceremony — Traditional Portrait Moments')">
-                <img src="002.jpg" alt="Puberty Ceremony Portrait" draggable="false">
+                <img src="002.jpg" alt="Traditional Portrait Moments" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Ceremony</span>
@@ -808,7 +816,7 @@
                 </div>
             </div>
             <div class="portfolio-item" onclick="openLightbox('003.jpg', 'Candid — Graceful Candid Portraits')">
-                <img src="003.jpg" alt="Candid Portrait Shoot" draggable="false">
+                <img src="003.jpg" alt="Graceful Candid Portraits" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Candid</span>
@@ -816,7 +824,7 @@
                 </div>
             </div>
             <div class="portfolio-item" onclick="openLightbox('004.jpg', 'Family & Function — Cherished Family Celebrations')">
-                <img src="004.jpg" alt="Family Celebration & Puberty Ceremony" draggable="false">
+                <img src="004.jpg" alt="Cherished Family Celebrations" draggable="false">
                 <div class="image-shield"></div>
                 <div class="portfolio-overlay">
                     <span>Family & Function</span>
@@ -828,7 +836,7 @@
 
     <!-- Fullscreen Zoom Modal with X Button -->
     <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBg(event)">
-        <button class="lightbox-close" onclick="closeLightbox()" title="Close">&times;</button>
+        <button type="button" class="lightbox-close" onclick="closeLightbox()" title="Close" aria-label="Close zoom view">&times;</button>
         <div class="lightbox-content">
             <img id="lightboxImg" src="" alt="Zoomed Portfolio Photo" draggable="false">
             <div class="lightbox-caption" id="lightboxCaption"></div>
@@ -853,7 +861,7 @@
                         <li><i class="fa-solid fa-check"></i> Premium Synthetic Photo Album</li>
                     </ul>
                 </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Silver%20Celebration%20Package." target="_blank" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
+                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Silver%20Celebration%20Package." target="_blank" rel="noopener noreferrer" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
             </div>
 
             <div class="package-card featured">
@@ -869,7 +877,7 @@
                         <li><i class="fa-solid fa-check"></i> E-Album & Cloud Gallery Access</li>
                     </ul>
                 </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Gold%20Wedding%20Package." target="_blank" class="btn-gold" style="justify-content: center;">Get Quote on WhatsApp</a>
+                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Gold%20Wedding%20Package." target="_blank" rel="noopener noreferrer" class="btn-gold" style="justify-content: center;">Get Quote on WhatsApp</a>
             </div>
 
             <div class="package-card">
@@ -883,7 +891,7 @@
                         <li><i class="fa-solid fa-check"></i> 2 Luxury Albums + Custom Pen Drive</li>
                     </ul>
                 </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Royal%20Platinum%20Package." target="_blank" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
+                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Royal%20Platinum%20Package." target="_blank" rel="noopener noreferrer" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
             </div>
         </div>
     </section>
@@ -952,7 +960,7 @@
         </div>
     </section>
 
-    <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20visited%20your%20website%20and%20want%20to%20book%20a%20shoot." target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20visited%20your%20website%20and%20want%20to%20book%20a%20shoot." target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -967,6 +975,10 @@
     <script>
         function toggleMenu() {
             document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
         }
 
         // Lightbox open & close with X button
@@ -990,6 +1002,7 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closeLightbox();
+                closeMenu();
             }
         });
 
@@ -1028,7 +1041,7 @@
                             `*Requirements:* ${encodeURIComponent(notes)}`;
 
             const phoneNumber = "919443463401";
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
         }
     </script>
 </body>
