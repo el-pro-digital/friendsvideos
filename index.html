@@ -1,1048 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Friend's Video's | Premium Photography & Videography Studio</title>
-    <meta name="description" content="4K cinematic wedding photography, candid portraits, drone cinematography, LED live walls, and event packages by Friend's Video's.">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Social Share Preview -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Friend's Video's | Premium Photography & Videography Studio">
-    <meta property="og:description" content="Capturing your precious moments into timeless memories with 4K cinematic films, wedding photography, and drone coverage.">
-    <meta property="og:image" content="001.jpg">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-dark: #0a0a0c;
-            --bg-card: #141418;
-            --bg-card-hover: #1c1c22;
-            --gold-primary: #d4af37;
-            --gold-light: #f3e5ab;
-            --gold-dark: #aa8220;
-            --text-main: #f5f5f7;
-            --text-muted: #a1a1aa;
-            --border-gold: rgba(212, 175, 55, 0.25);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, .brand-font {
-            font-family: 'Cinzel', serif;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 12, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-gold);
-            z-index: 1000;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold-primary);
-            text-decoration: none;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold-primary);
-        }
-
-        .nav-cta {
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-            color: #000 !important;
-            padding: 9px 20px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            transition: transform 0.3s, box-shadow 0.3s !important;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            color: var(--gold-primary);
-            cursor: pointer;
-            background: transparent;
-            border: none;
-        }
-
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(to bottom, rgba(10, 10, 12, 0.72), rgba(10, 10, 12, 0.95)),
-                        url('001.jpg') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 20px 80px;
-            position: relative;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .hero-content {
-            max-width: 820px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border: 1px solid var(--gold-primary);
-            border-radius: 50px;
-            color: var(--gold-light);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            background: rgba(212, 175, 55, 0.08);
-        }
-
-        .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4rem);
-            color: #fff;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--gold-primary);
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 35px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-            color: #0a0a0c;
-            padding: 14px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-outline {
-            border: 1px solid var(--gold-primary);
-            color: var(--gold-primary);
-            padding: 14px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background: rgba(212, 175, 55, 0.12);
-            color: var(--gold-light);
-        }
-
-        section {
-            padding: 85px 6%;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 680px;
-            margin: 0 auto 55px;
-        }
-
-        .section-header span {
-            color: var(--gold-primary);
-            font-size: 0.85rem;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        .section-header h2 {
-            font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-            margin-top: 8px;
-            color: #fff;
-        }
-
-        .divider {
-            width: 70px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-            margin: 15px auto 0;
-        }
-
-        .stats-bar {
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-gold);
-            border-bottom: 1px solid var(--border-gold);
-            padding: 40px 6%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 25px;
-            text-align: center;
-        }
-
-        .stat-item h3 {
-            font-size: 2.2rem;
-            color: var(--gold-primary);
-        }
-
-        .stat-item p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 4px;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 25px;
-        }
-
-        .service-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 32px 25px;
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-6px);
-            background: var(--bg-card-hover);
-            border-color: var(--gold-primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .service-icon {
-            width: 55px;
-            height: 55px;
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold-primary);
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-        }
-
-        .service-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-            color: #fff;
-        }
-
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .service-link {
-            color: var(--gold-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .portfolio-item {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            height: 300px;
-            border: 1px solid var(--border-gold);
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-            cursor: zoom-in;
-            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.45s ease, border-color 0.45s ease;
-            z-index: 1;
-        }
-
-        .portfolio-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-            pointer-events: none;
-            -webkit-user-drag: none;
-        }
-
-        .portfolio-item:hover {
-            transform: scale(1.12);
-            z-index: 20;
-            border-color: var(--gold-primary);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.35);
-        }
-
-        .portfolio-item:hover img {
-            transform: scale(1.08);
-        }
-
-        .image-shield {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            background: transparent;
-        }
-
-        .portfolio-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(10, 10, 12, 0.9), transparent 60%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 22px;
-            z-index: 4;
-            pointer-events: none;
-        }
-
-        .portfolio-overlay span {
-            color: var(--gold-primary);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
-
-        .portfolio-overlay h4 {
-            color: #fff;
-            font-size: 1.15rem;
-            margin-top: 4px;
-        }
-
-        .lightbox-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(6, 6, 8, 0.94);
-            backdrop-filter: blur(8px);
-            z-index: 3000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .lightbox-modal.active {
-            display: flex;
-            animation: fadeInModal 0.3s ease;
-        }
-
-        @keyframes fadeInModal {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90vw;
-            max-height: 88vh;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 2px solid var(--gold-primary);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
-            transform: scale(0.95);
-            animation: zoomInModal 0.3s ease forwards;
-        }
-
-        @keyframes zoomInModal {
-            to { transform: scale(1); }
-        }
-
-        .lightbox-content img {
-            display: block;
-            max-width: 90vw;
-            max-height: 82vh;
-            object-fit: contain;
-            pointer-events: none;
-            -webkit-user-drag: none;
-        }
-
-        .lightbox-caption {
-            background: #141418;
-            color: var(--gold-light);
-            text-align: center;
-            padding: 10px 16px;
-            font-size: 0.95rem;
-            border-top: 1px solid var(--border-gold);
-        }
-
-        .lightbox-close {
-            position: fixed;
-            top: 22px;
-            right: 28px;
-            width: 46px;
-            height: 46px;
-            background: var(--gold-primary);
-            color: #0a0a0c;
-            border: none;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 3010;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.45);
-            transition: transform 0.25s ease, background 0.25s ease;
-        }
-
-        .lightbox-close:hover {
-            transform: scale(1.12) rotate(90deg);
-            background: var(--gold-light);
-        }
-
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 28px;
-        }
-
-        .package-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 35px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .package-card.featured {
-            border: 2px solid var(--gold-primary);
-            background: linear-gradient(180deg, #1a1812 0%, var(--bg-card) 100%);
-        }
-
-        .popular-tag {
-            position: absolute;
-            top: -14px;
-            right: 24px;
-            background: var(--gold-primary);
-            color: #000;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 50px;
-            text-transform: uppercase;
-        }
-
-        .package-card h3 {
-            font-size: 1.4rem;
-            color: var(--gold-light);
-            margin-bottom: 10px;
-        }
-
-        .package-card .subtitle {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 22px;
-        }
-
-        .package-features {
-            list-style: none;
-            margin-bottom: 28px;
-        }
-
-        .package-features li {
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 0.95rem;
-            color: #e4e4e7;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .package-features li i {
-            color: var(--gold-primary);
-        }
-
-        .booking-container {
-            max-width: 950px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 20px;
-            padding: 40px;
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-        }
-
-        .contact-info h3 {
-            font-size: 1.6rem;
-            color: var(--gold-primary);
-            margin-bottom: 15px;
-        }
-
-        .contact-info p {
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 18px;
-        }
-
-        .info-item i {
-            width: 42px;
-            height: 42px;
-            background: rgba(212, 175, 55, 0.12);
-            color: var(--gold-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .booking-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: #0d0d10;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 10px;
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--gold-primary);
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #25D366;
-            color: #fff;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.9rem;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            text-decoration: none;
-            transition: transform 0.3s;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
-
-        footer {
-            background: #060608;
-            border-top: 1px solid var(--border-gold);
-            padding: 40px 6% 25px;
-            text-align: center;
-        }
-
-        .footer-brand {
-            font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
-            color: var(--gold-primary);
-            margin-bottom: 10px;
-        }
-
-        .footer-tagline {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .copyright {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding-top: 20px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        @media (max-width: 1024px) {
-            .portfolio-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 68px;
-                left: 0;
-                width: 100%;
-                background: #0d0d10;
-                padding: 25px;
-                border-bottom: 1px solid var(--border-gold);
-                text-align: center;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .menu-toggle {
-                display: block;
-            }
-
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .portfolio-item:hover {
-                transform: scale(1.04);
-            }
-
-            .booking-container {
-                grid-template-columns: 1fr;
-                padding: 25px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Friend's Video's — premium wedding photography, cinematic videography, candid portraits, drone coverage and event photography.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Friend's Video's | Premium Photography Studio">
+  <meta property="og:description" content="Your precious moments, captured as timeless memories.">
+  <meta property="og:image" content="001.jpg">
+  <title>Friend's Video's | Premium Photography & Cinematic Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--bg:#09090b;--panel:#121216;--panel2:#18181e;--gold:#d7b66a;--gold2:#f0dba5;--white:#f7f5f0;--muted:#aaa7a0;--line:rgba(215,182,106,.22);--max:1200px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white);line-height:1.65;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    :focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+    .container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .eyebrow{color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    h1,h2,h3,.brand{font-family:"Cinzel",serif;font-weight:600;line-height:1.2}
+    h2{font-size:clamp(2rem,4vw,3.2rem)}
+    .section{padding:100px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 48px}
+    .section-head h2{margin:12px 0}
+    .section-head p{color:var(--muted)}
+    .gold-line{height:2px;width:72px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+    .site-header{position:fixed;inset:0 0 auto;z-index:1000;background:rgba(9,9,11,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{text-decoration:none;color:var(--gold);font-size:1.25rem;letter-spacing:.04em;white-space:nowrap}
+    .brand i{margin-right:9px}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{text-decoration:none;color:#e8e5df;font-size:.91rem;transition:color .2s}
+    .nav-links a:hover{color:var(--gold2)}
+    .nav-links .nav-book{background:var(--gold);color:#111;padding:11px 19px;border-radius:30px;font-weight:700}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;padding:9px 12px;font-size:1.1rem}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:150px 20px 90px;position:relative;isolation:isolate;background:linear-gradient(110deg,rgba(5,5,7,.88),rgba(5,5,7,.48),rgba(5,5,7,.88)),url("001.jpg") center/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+    .hero-inner{max-width:880px}
+    .hero-tag{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:rgba(10,10,10,.5);padding:9px 17px;border-radius:30px;color:var(--gold2);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+    .hero h1{font-size:clamp(2.6rem,6.6vw,5.6rem);margin:27px 0 20px;text-wrap:balance}
+    .hero h1 span{color:var(--gold)}
+    .hero p{max-width:690px;margin:0 auto;color:#d0ccc4;font-size:1.08rem}
+    .actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid var(--gold);padding:13px 23px;border-radius:30px;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(215,182,106,.16)}
+    .btn-primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;border:0}
+    .btn-ghost{color:var(--gold2);background:rgba(10,10,10,.3)}
+    .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#101014}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0;text-align:center}
+    .stat strong{display:block;font:600 clamp(1.35rem,3vw,2rem) "Cinzel",serif;color:var(--gold)}
+    .stat span{font-size:.85rem;color:var(--muted)}
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .service{background:linear-gradient(145deg,#17171c,#101014);border:1px solid var(--line);border-radius:16px;padding:28px 23px;transition:.25s}
+    .service:hover{transform:translateY(-6px);border-color:var(--gold);background:var(--panel2)}
+    .service-icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(215,182,106,.1);color:var(--gold);font-size:1.25rem;margin-bottom:20px}
+    .service h3{font-size:1.13rem;margin-bottom:11px}
+    .service p{color:var(--muted);font-size:.91rem;min-height:92px}
+    .service a{display:inline-block;color:var(--gold);text-decoration:none;font-weight:700;font-size:.88rem;margin-top:15px}
+    .portfolio-section{background:#0e0e12}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .portfolio-card{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);height:330px;background:#19191d;cursor:zoom-in}
+    .portfolio-card img{width:100%;height:100%;object-fit:cover;transition:transform .55s;pointer-events:none}
+    .portfolio-card:hover img{transform:scale(1.07)}
+    .portfolio-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88));pointer-events:none}
+    .portfolio-caption{position:absolute;z-index:2;left:20px;right:15px;bottom:18px;pointer-events:none}
+    .portfolio-caption span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+    .portfolio-caption h3{font-size:1.08rem;margin-top:5px}
+    .portfolio-card:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+    .lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.96);padding:70px 20px 25px;align-items:center;justify-content:center}
+    .lightbox.open{display:flex}
+    .lightbox figure{max-width:min(1100px,94vw);max-height:88vh;text-align:center}
+    .lightbox img{max-height:78vh;width:auto;max-width:100%;object-fit:contain;margin:auto;border:1px solid var(--line);border-radius:8px}
+    .lightbox figcaption{color:var(--gold2);padding:12px}
+    .lightbox-close{position:absolute;right:25px;top:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#171717;color:var(--gold2);font-size:1.6rem;cursor:pointer}
+    .packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .package{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 28px;display:flex;flex-direction:column}
+    .package.featured{border:1px solid var(--gold);background:linear-gradient(155deg,#211d14,#121216 65%)}
+    .popular{position:absolute;right:20px;top:0;transform:translateY(-50%);background:var(--gold);color:#16120a;padding:5px 13px;border-radius:20px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .package h3{color:var(--gold2);font-size:1.35rem}
+    .package .sub{color:var(--muted);font-size:.88rem;margin:10px 0 20px;min-height:48px}
+    .package ul{list-style:none;margin-bottom:25px;flex:1}
+    .package li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem;color:#e4e1da}
+    .package li i{color:var(--gold);margin-right:9px}
+    .package .btn{width:100%;font-size:.9rem}
+    .booking-section{background:#0e0e12}
+    .booking{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,48px);max-width:1000px;margin:auto}
+    .contact h3{font-size:1.55rem;color:var(--gold);margin-bottom:14px}
+    .contact>p{color:var(--muted);margin-bottom:25px}
+    .contact-row{display:flex;gap:14px;align-items:center;margin:18px 0}
+    .contact-row i{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(215,182,106,.1);color:var(--gold)}
+    .contact-row small{display:block;color:var(--muted)}
+    .booking-form{display:grid;gap:13px}
+    .field label{display:block;font-size:.8rem;color:#d5d0c5;margin-bottom:6px}
+    .field input,.field select,.field textarea{width:100%;background:#0b0b0e;color:#fff;border:1px solid rgba(215,182,106,.25);border-radius:9px;padding:13px 14px;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+    .field textarea{resize:vertical;min-height:95px}
+    .form-note{font-size:.76rem;color:var(--muted)}
+    .hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    .booking-form .btn{width:100%}
+    .footer{padding:42px 0 25px;text-align:center;border-top:1px solid var(--line);background:#08080a}
+    .footer .brand{font-size:1.35rem}
+    .footer p{color:var(--muted);font-size:.88rem;margin:10px 0 20px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;color:#777;font-size:.78rem}
+    .wa-float{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#20c96b;color:white;display:grid;place-items:center;font-size:1.8rem;text-decoration:none;z-index:900;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s}
+    .wa-float:hover{transform:scale(1.08)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr)}.portfolio-grid{grid-template-columns:repeat(2,1fr)}.portfolio-card{height:300px}.packages-grid{grid-template-columns:1fr 1fr}.package:last-child{grid-column:1/-1}}
+    @media(max-width:760px){
+      .nav-wrap{height:70px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#101014;border-bottom:1px solid var(--line);padding:20px 24px 25px;flex-direction:column;align-items:stretch;gap:16px}.nav-links.open{display:flex}.nav-links a{display:block;text-align:center;padding:8px}
+      .hero{min-height:90svh}.section{padding:75px 0}.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:25px}.booking{grid-template-columns:1fr;gap:25px}
+    }
+    @media(max-width:520px){.container{width:min(100% - 30px,var(--max))}.brand{font-size:1.02rem}.hero h1{font-size:2.55rem}.hero p{font-size:.98rem}.services-grid,.portfolio-grid,.packages-grid{grid-template-columns:1fr}.package:last-child{grid-column:auto}.portfolio-card{height:360px}.service p{min-height:0}.wa-float{width:53px;height:53px;right:15px;bottom:15px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
-
-    <header>
-        <a href="#" class="logo">
-            <i class="fa-solid fa-camera-retro"></i> Friend's Video's
-        </a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Friend's Video's home"><i class="fa-solid fa-camera-retro"></i>Friend's Video's</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><i class="fa-solid fa-bars"></i></button>
+      <nav aria-label="Main navigation">
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home" onclick="closeMenu()">Home</a></li>
-            <li><a href="#services" onclick="closeMenu()">Services</a></li>
-            <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
-            <li><a href="#packages" onclick="closeMenu()">Packages</a></li>
-            <li><a href="#booking" class="nav-cta" onclick="closeMenu()">Book Now</a></li>
+          <li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#packages">Packages</a></li><li><a class="nav-book" href="#booking">Book Now</a></li>
         </ul>
-        <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation menu">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </header>
+      </nav>
+    </div>
+  </header>
 
+  <main>
     <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-badge">4K Cinematic Wedding & Event Studio</div>
-            <h1>Capturing Your Precious Moments Into <span>Timeless Memories</span></h1>
-            <p>From grand weddings and candid portraits to cinematic 4K films and drone cinematography — Friend's Video's brings elegance, emotion, and perfection to every frame.</p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20would%20like%20to%20enquire%20about%20photography%20%26%20videography%20packages." target="_blank" rel="noopener noreferrer" class="btn-gold">
-                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
-                </a>
-                <a href="#portfolio" class="btn-outline">
-                    <i class="fa-solid fa-images"></i> Explore Our Work
-                </a>
-            </div>
+      <div class="hero-inner">
+        <div class="hero-tag"><i class="fa-solid fa-star"></i> 4K Cinematic Wedding & Event Studio</div>
+        <h1>Every Moment Deserves to Be <span>Timeless</span></h1>
+        <p>From grand weddings and candid portraits to cinematic films and drone coverage, we turn your most meaningful moments into memories you can revisit forever.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/919443463401?text=Hello%20Friend%27s%20Video%27s%2C%20I%20would%20like%20to%20enquire%20about%20your%20photography%20packages." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+          <a class="btn btn-ghost" href="#portfolio"><i class="fa-regular fa-images"></i> Explore Portfolio</a>
         </div>
+      </div>
     </section>
 
-    <div class="stats-bar">
-        <div class="stat-item">
-            <h3>500+</h3>
-            <p>Events Covered</p>
-        </div>
-        <div class="stat-item">
-            <h3>4K Ultra HD</h3>
-            <p>Cinematic Production</p>
-        </div>
-        <div class="stat-item">
-            <h3>10+ Years</h3>
-            <p>Creative Experience</p>
-        </div>
-        <div class="stat-item">
-            <h3>100%</h3>
-            <p>Happy Families</p>
-        </div>
-    </div>
+    <section class="stats" aria-label="Studio highlights">
+      <div class="container stats-grid">
+        <div class="stat"><strong>500+</strong><span>Events Covered</span></div>
+        <div class="stat"><strong>4K Ultra HD</strong><span>Cinematic Production</span></div>
+        <div class="stat"><strong>10+ Years</strong><span>Creative Experience</span></div>
+        <div class="stat"><strong>100%</strong><span>Personal Attention</span></div>
+      </div>
+    </section>
 
-    <section id="services">
-        <div class="section-header">
-            <span>What We Offer</span>
-            <h2>Our Signature Services</h2>
-            <div class="divider"></div>
-        </div>
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">What We Create</span><h2>Signature Services</h2><div class="gold-line"></div><p>Thoughtfully crafted photography and films for life's most special occasions.</p></div>
         <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-heart"></i></div>
-                <h3>Wedding Photography</h3>
-                <p>Traditional & candid wedding photography that captures every ritual, smile, and heartfelt emotion in rich detail.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Wedding%20Photography." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-film"></i></div>
-                <h3>4K Cinematic Videography</h3>
-                <p>High-definition wedding films, teaser trailers, and highlight reels crafted with cinema-grade cameras and color grading.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%204K%20Cinematic%20Videography." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-helicopter"></i></div>
-                <h3>Drone & LED Live Wall</h3>
-                <p>Breathtaking aerial drone shots and crystal-clear LED wall live streaming for grand wedding venues and receptions.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Drone%20and%20LED%20Wall." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fa-solid fa-baby"></i></div>
-                <h3>Baby & Outdoor Shoots</h3>
-                <p>Creative pre-wedding, maternity, baby shower, puberty ceremony, and birthday shoots at stunning outdoor locations.</p>
-                <a href="https://wa.me/919443463401?text=Hi%20Friend's%20Video's,%20I%20want%20details%20about%20Baby%20/%20Outdoor%20Shoots." target="_blank" rel="noopener noreferrer" class="service-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
+          <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-heart"></i></div><h3>Wedding Photography</h3><p>Traditional and candid wedding photography that captures every ritual, smile and heartfelt emotion.</p><a href="#booking">Enquire now <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-film"></i></div><h3>4K Cinematic Films</h3><p>Wedding films, teaser trailers and highlight reels with thoughtful storytelling and elegant colour grading.</p><a href="#booking">Enquire now <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-helicopter"></i></div><h3>Drone & LED Live Wall</h3><p>Memorable aerial perspectives and live-screen experiences for grand venues and celebrations.</p><a href="#booking">Enquire now <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service reveal"><div class="service-icon"><i class="fa-solid fa-baby"></i></div><h3>Baby & Outdoor Shoots</h3><p>Pre-wedding, maternity, baby shower, birthday and family portraits in beautiful settings.</p><a href="#booking">Enquire now <i class="fa-solid fa-arrow-right"></i></a></article>
         </div>
+      </div>
     </section>
 
-    <section id="portfolio" style="background: #0d0d10;">
-        <div class="section-header">
-            <span>Visual Stories</span>
-            <h2>Featured Portfolio</h2>
-            <div class="divider"></div>
-        </div>
+    <section class="section portfolio-section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Selected Stories</span><h2>Featured Portfolio</h2><div class="gold-line"></div><p>A glimpse of the celebrations, people and emotions we love to capture.</p></div>
         <div class="portfolio-grid">
-            <div class="portfolio-item" onclick="openLightbox('001.jpg', 'Wedding — Grand Traditional Moments')">
-                <img src="001.jpg" alt="Grand Traditional Wedding Moments" draggable="false">
-                <div class="image-shield"></div>
-                <div class="portfolio-overlay">
-                    <span>Wedding</span>
-                    <h4>Grand Traditional Moments</h4>
-                </div>
-            </div>
-            <div class="portfolio-item" onclick="openLightbox('002.jpg', 'Ceremony — Traditional Portrait Moments')">
-                <img src="002.jpg" alt="Traditional Portrait Moments" draggable="false">
-                <div class="image-shield"></div>
-                <div class="portfolio-overlay">
-                    <span>Ceremony</span>
-                    <h4>Traditional Portrait Moments</h4>
-                </div>
-            </div>
-            <div class="portfolio-item" onclick="openLightbox('003.jpg', 'Candid — Graceful Candid Portraits')">
-                <img src="003.jpg" alt="Graceful Candid Portraits" draggable="false">
-                <div class="image-shield"></div>
-                <div class="portfolio-overlay">
-                    <span>Candid</span>
-                    <h4>Graceful Candid Portraits</h4>
-                </div>
-            </div>
-            <div class="portfolio-item" onclick="openLightbox('004.jpg', 'Family & Function — Cherished Family Celebrations')">
-                <img src="004.jpg" alt="Cherished Family Celebrations" draggable="false">
-                <div class="image-shield"></div>
-                <div class="portfolio-overlay">
-                    <span>Family & Function</span>
-                    <h4>Cherished Family Celebrations</h4>
-                </div>
-            </div>
+          <div class="portfolio-card reveal" role="button" tabindex="0" data-image="001.jpg" data-caption="Wedding — Grand Traditional Moments" aria-label="Open Grand Traditional Moments photograph"><img src="001.jpg" alt="Grand traditional wedding moments" loading="lazy" draggable="false"><div class="portfolio-caption"><span>Wedding</span><h3>Grand Traditional Moments</h3></div></div>
+          <div class="portfolio-card reveal" role="button" tabindex="0" data-image="002.jpg" data-caption="Ceremony — Traditional Portrait Moments" aria-label="Open Traditional Portrait Moments photograph"><img src="002.jpg" alt="Traditional ceremony portrait" loading="lazy" draggable="false"><div class="portfolio-caption"><span>Ceremony</span><h3>Traditional Portrait Moments</h3></div></div>
+          <div class="portfolio-card reveal" role="button" tabindex="0" data-image="003.jpg" data-caption="Candid — Graceful Candid Portraits" aria-label="Open Graceful Candid Portraits photograph"><img src="003.jpg" alt="Graceful candid portrait" loading="lazy" draggable="false"><div class="portfolio-caption"><span>Candid</span><h3>Graceful Candid Portraits</h3></div></div>
+          <div class="portfolio-card reveal" role="button" tabindex="0" data-image="004.jpg" data-caption="Family & Function — Cherished Celebrations" aria-label="Open Cherished Family Celebrations photograph"><img src="004.jpg" alt="Cherished family celebration" loading="lazy" draggable="false"><div class="portfolio-caption"><span>Family & Function</span><h3>Cherished Celebrations</h3></div></div>
         </div>
+      </div>
     </section>
 
-    <!-- Fullscreen Zoom Modal with X Button -->
-    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBg(event)">
-        <button type="button" class="lightbox-close" onclick="closeLightbox()" title="Close" aria-label="Close zoom view">&times;</button>
-        <div class="lightbox-content">
-            <img id="lightboxImg" src="" alt="Zoomed Portfolio Photo" draggable="false">
-            <div class="lightbox-caption" id="lightboxCaption"></div>
-        </div>
-    </div>
-
-    <section id="packages">
-        <div class="section-header">
-            <span>Tailored For You</span>
-            <h2>Popular Event Packages</h2>
-            <div class="divider"></div>
-        </div>
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Made for Your Occasion</span><h2>Event Packages</h2><div class="gold-line"></div><p>Choose a starting point. Contact us for a package tailored to your event and date.</p></div>
         <div class="packages-grid">
-            <div class="package-card">
-                <div>
-                    <h3>Silver Celebration</h3>
-                    <p class="subtitle">Ideal for Engagement, Birthday & Family Functions</p>
-                    <ul class="package-features">
-                        <li><i class="fa-solid fa-check"></i> Traditional Photography & HD Video</li>
-                        <li><i class="fa-solid fa-check"></i> Edited High-Resolution Digital Photos</li>
-                        <li><i class="fa-solid fa-check"></i> Full Event Edited Video</li>
-                        <li><i class="fa-solid fa-check"></i> Premium Synthetic Photo Album</li>
-                    </ul>
-                </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Silver%20Celebration%20Package." target="_blank" rel="noopener noreferrer" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
-            </div>
-
-            <div class="package-card featured">
-                <div class="popular-tag">Most Popular</div>
-                <div>
-                    <h3>Gold Wedding</h3>
-                    <p class="subtitle">Complete Candid + Traditional Wedding Coverage</p>
-                    <ul class="package-features">
-                        <li><i class="fa-solid fa-check"></i> Candid + Traditional Photography</li>
-                        <li><i class="fa-solid fa-check"></i> 4K Cinematic Videography & Teaser</li>
-                        <li><i class="fa-solid fa-check"></i> Luxury Karizma / Velvet Wedding Album</li>
-                        <li><i class="fa-solid fa-check"></i> Complimentary Couple Outdoor Shoot</li>
-                        <li><i class="fa-solid fa-check"></i> E-Album & Cloud Gallery Access</li>
-                    </ul>
-                </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Gold%20Wedding%20Package." target="_blank" rel="noopener noreferrer" class="btn-gold" style="justify-content: center;">Get Quote on WhatsApp</a>
-            </div>
-
-            <div class="package-card">
-                <div>
-                    <h3>Royal Platinum</h3>
-                    <p class="subtitle">Grand Multi-Day Wedding Production</p>
-                    <ul class="package-features">
-                        <li><i class="fa-solid fa-check"></i> Full Crew (Candid, Traditional, Cinema)</li>
-                        <li><i class="fa-solid fa-check"></i> Aerial Drone & LED Live Screen</li>
-                        <li><i class="fa-solid fa-check"></i> Pre-Wedding & Post-Wedding Shoots</li>
-                        <li><i class="fa-solid fa-check"></i> 2 Luxury Albums + Custom Pen Drive</li>
-                    </ul>
-                </div>
-                <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20Please%20share%20the%20price%20for%20the%20Royal%20Platinum%20Package." target="_blank" rel="noopener noreferrer" class="btn-outline" style="justify-content: center;">Get Quote on WhatsApp</a>
-            </div>
+          <article class="package reveal"><h3>Silver Celebration</h3><p class="sub">Ideal for engagements, birthdays and family functions.</p><ul><li><i class="fa-solid fa-check"></i>Traditional Photography & HD Video</li><li><i class="fa-solid fa-check"></i>Edited High-Resolution Photos</li><li><i class="fa-solid fa-check"></i>Full Event Edited Video</li><li><i class="fa-solid fa-check"></i>Premium Photo Album</li></ul><a class="btn btn-ghost" href="https://wa.me/919443463401?text=Please%20share%20the%20Silver%20Celebration%20package%20details." target="_blank" rel="noopener noreferrer">Get a Quote</a></article>
+          <article class="package featured reveal"><span class="popular">Most Popular</span><h3>Gold Wedding</h3><p class="sub">Complete candid and traditional wedding coverage.</p><ul><li><i class="fa-solid fa-check"></i>Candid + Traditional Photography</li><li><i class="fa-solid fa-check"></i>4K Cinematic Videography & Teaser</li><li><i class="fa-solid fa-check"></i>Luxury Wedding Album</li><li><i class="fa-solid fa-check"></i>Couple Outdoor Shoot</li><li><i class="fa-solid fa-check"></i>E-Album Gallery Access</li></ul><a class="btn btn-primary" href="https://wa.me/919443463401?text=Please%20share%20the%20Gold%20Wedding%20package%20details." target="_blank" rel="noopener noreferrer">Get a Quote</a></article>
+          <article class="package reveal"><h3>Royal Platinum</h3><p class="sub">Grand multi-day wedding production.</p><ul><li><i class="fa-solid fa-check"></i>Full Photography & Cinema Crew</li><li><i class="fa-solid fa-check"></i>Aerial Drone & LED Live Screen</li><li><i class="fa-solid fa-check"></i>Pre- & Post-Wedding Shoots</li><li><i class="fa-solid fa-check"></i>Two Luxury Albums</li></ul><a class="btn btn-ghost" href="https://wa.me/919443463401?text=Please%20share%20the%20Royal%20Platinum%20package%20details." target="_blank" rel="noopener noreferrer">Get a Quote</a></article>
         </div>
+      </div>
     </section>
 
-    <section id="booking" style="background: #0d0d10;">
-        <div class="section-header">
-            <span>Reserve Your Date</span>
-            <h2>Book Your Event Today</h2>
-            <div class="divider"></div>
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Let's Plan Something Beautiful</span><h2>Reserve Your Event Date</h2><div class="gold-line"></div><p>Send your event details directly to our studio WhatsApp.</p></div>
+        <div class="booking reveal">
+          <div class="contact">
+            <h3>Let's Create Memories</h3><p>Share a few details about your event. Our team can discuss availability and a suitable package with you.</p>
+            <div class="contact-row"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp & Call</strong><small>+91 94434 63401</small></div></div>
+            <div class="contact-row"><i class="fa-solid fa-camera"></i><div><strong>Studio</strong><small>Friend's Video's — Photography & 4K Studio</small></div></div>
+            <div class="contact-row"><i class="fa-regular fa-clock"></i><div><strong>Working Hours</strong><small>Monday – Sunday · 9:00 AM – 9:00 PM</small></div></div>
+          </div>
+          <form class="booking-form" id="bookingForm">
+            <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="field"><label for="clientName">Your name *</label><input id="clientName" name="name" type="text" maxlength="70" autocomplete="name" required placeholder="Enter your name"></div>
+            <div class="field"><label for="clientPhone">Your phone number</label><input id="clientPhone" name="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="+91"></div>
+            <div class="field"><label for="eventType">Event type *</label><select id="eventType" name="event" required><option value="">Select event type</option><option>Wedding Photography & Video</option><option>Engagement / Reception</option><option>Pre-Wedding / Outdoor Shoot</option><option>Birthday / Baby Shower</option><option>Other Event</option></select></div>
+            <div class="field"><label for="eventDate">Event date *</label><input id="eventDate" name="date" type="date" required></div>
+            <div class="field"><label for="eventLocation">Event city / venue</label><input id="eventLocation" name="location" type="text" maxlength="100" placeholder="City or venue"></div>
+            <div class="field"><label for="eventNotes">Special requirements</label><textarea id="eventNotes" name="notes" maxlength="700" placeholder="Candid, drone, LED wall, album, etc."></textarea></div>
+            <button class="btn btn-primary" type="submit"><i class="fa-brands fa-whatsapp"></i> Send Enquiry via WhatsApp</button>
+            <p class="form-note">Your details are placed into a WhatsApp message. This page does not store or transmit your form data to a website server.</p>
+          </form>
         </div>
-        <div class="booking-container">
-            <div class="contact-info">
-                <h3>Let's Create Magic Together</h3>
-                <p>Check date availability instantly. Fill out the form and send your booking enquiry directly to our studio WhatsApp.</p>
-                
-                <div class="info-item">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <div>
-                        <strong>WhatsApp & Call</strong><br>
-                        <span style="color: var(--text-muted);">+91 94434 63401</span>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fa-solid fa-camera"></i>
-                    <div>
-                        <strong>Studio</strong><br>
-                        <span style="color: var(--text-muted);">Friend's Video's — Photography & 4K Studio</span>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fa-solid fa-clock"></i>
-                    <div>
-                        <strong>Working Hours</strong><br>
-                        <span style="color: var(--text-muted);">Mon - Sun: 9:00 AM – 9:00 PM</span>
-                    </div>
-                </div>
-            </div>
-
-            <form class="booking-form" onsubmit="sendToWhatsApp(event)">
-                <div class="form-group">
-                    <input type="text" id="clientName" placeholder="Your Name *" required>
-                </div>
-                <div class="form-group">
-                    <select id="eventType" required>
-                        <option value="">Select Event Type *</option>
-                        <option value="Wedding Photography & Video">Wedding Photography & Video</option>
-                        <option value="Engagement / Reception">Engagement / Reception</option>
-                        <option value="Pre-Wedding / Outdoor Shoot">Pre-Wedding / Outdoor Shoot</option>
-                        <option value="Birthday / Baby Shower">Birthday / Baby Shower</option>
-                        <option value="Other Event">Other Event</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <input type="date" id="eventDate" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" id="eventLocation" placeholder="Event City / Venue">
-                </div>
-                <div class="form-group">
-                    <textarea id="eventNotes" rows="3" placeholder="Any special requirements (Drone, LED Wall, Candid, etc.)"></textarea>
-                </div>
-                <button type="submit" class="btn-gold" style="justify-content: center; width: 100%;">
-                    <i class="fa-brands fa-whatsapp"></i> Send Enquiry via WhatsApp
-                </button>
-            </form>
-        </div>
+      </div>
     </section>
+  </main>
 
-    <a href="https://wa.me/919443463401?text=Hello%20Friend's%20Video's!%20I%20visited%20your%20website%20and%20want%20to%20book%20a%20shoot." target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">&times;</button>
+    <figure><img id="lightboxImage" src="" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+  </div>
+  <a class="wa-float" href="https://wa.me/919443463401?text=Hello%20Friend%27s%20Video%27s%2C%20I%20visited%20your%20website." target="_blank" rel="noopener noreferrer" aria-label="Chat with Friend's Video's on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
-    <footer>
-        <div class="footer-brand">Friend's Video's</div>
-        <p class="footer-tagline">4K Cinematic Wedding Photography & Videography Studio</p>
-        <div class="copyright">
-            © 2026 EL Pro Digital All Rights Reserved.
-        </div>
-    </footer>
+  <footer class="footer">
+    <div class="container"><a class="brand" href="#home"><i class="fa-solid fa-camera-retro"></i>Friend's Video's</a><p>Premium Wedding Photography & Cinematic Videography Studio</p><div class="footer-bottom">© <span id="year"></span> Friend's Video's. All rights reserved.</div></div>
+  </footer>
 
-    <script>
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
+  <script>
+    "use strict";
+    const nav = document.getElementById("navLinks");
+    const menuBtn = document.getElementById("menuBtn");
+    menuBtn.addEventListener("click", () => {
+      const opened = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+      menuBtn.setAttribute("aria-label", opened ? "Close navigation" : "Open navigation");
+      menuBtn.innerHTML = opened ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation");
+      menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    let previousFocus = null;
+    function openLightbox(card) {
+      previousFocus = document.activeElement;
+      lightboxImage.src = card.dataset.image;
+      lightboxImage.alt = card.querySelector("img").alt;
+      lightboxCaption.textContent = card.dataset.caption;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("lightboxClose").focus();
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.removeAttribute("src");
+      document.body.style.overflow = "";
+      if (previousFocus) previousFocus.focus();
+    }
+    document.querySelectorAll(".portfolio-card").forEach(card => {
+      card.addEventListener("click", () => openLightbox(card));
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openLightbox(card); }
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+
+    const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
         }
+      });
+    }, { threshold: 0.12 }) : null;
+    document.querySelectorAll(".reveal").forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add("visible"));
 
-        function closeMenu() {
-            document.getElementById('navLinks').classList.remove('active');
-        }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const dateInput = document.getElementById("eventDate");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateInput.min = localToday;
 
-        // Lightbox open & close with X button
-        function openLightbox(imgSrc, captionText) {
-            const modal = document.getElementById('lightboxModal');
-            document.getElementById('lightboxImg').src = imgSrc;
-            document.getElementById('lightboxCaption').textContent = captionText;
-            modal.classList.add('active');
-        }
+    const form = document.getElementById("bookingForm");
+    let lastSubmitAt = 0;
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (document.getElementById("website").value.trim() !== "") return;
+      const now = Date.now();
+      if (now - lastSubmitAt < 10000) {
+        alert("Please wait a few seconds before sending another enquiry.");
+        return;
+      }
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const eventType = document.getElementById("eventType").value;
+      const eventDate = document.getElementById("eventDate").value;
+      const location = document.getElementById("eventLocation").value.trim() || "Not specified";
+      const notes = document.getElementById("eventNotes").value.trim() || "None";
+      if (name.length < 2) {
+        alert("Please enter a valid name.");
+        document.getElementById("clientName").focus();
+        return;
+      }
+      const message = [
+        "New Booking Enquiry - Friend's Video's",
+        "",
+        `Name: ${name}`,
+        `Phone: ${phone || "Not provided"}`,
+        `Event: ${eventType}`,
+        `Date: ${eventDate}`,
+        `Location: ${location}`,
+        `Requirements: ${notes}`
+      ].join("\n");
+      lastSubmitAt = now;
+      const whatsappUrl = "https://wa.me/919443463401?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
 
-        function closeLightbox() {
-            document.getElementById('lightboxModal').classList.remove('active');
-        }
-
-        function closeLightboxOnBg(e) {
-            if (e.target.id === 'lightboxModal') {
-                closeLightbox();
-            }
-        }
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closeMenu();
-            }
-        });
-
-        // Block right-click & image dragging on portfolio photos, lightbox, and hero
-        document.addEventListener('contextmenu', function (e) {
-            if (e.target.closest('.portfolio-item') || e.target.closest('.hero') || e.target.closest('.lightbox-modal')) {
-                e.preventDefault();
-            }
-        });
-
-        document.addEventListener('dragstart', function (e) {
-            if (e.target.tagName === 'IMG' || e.target.closest('.portfolio-item') || e.target.closest('.lightbox-modal')) {
-                e.preventDefault();
-            }
-        });
-
-        document.addEventListener('copy', function (e) {
-            if (e.target.closest('.portfolio-item') || e.target.closest('.hero') || e.target.closest('.lightbox-modal')) {
-                e.preventDefault();
-            }
-        });
-
-        function sendToWhatsApp(e) {
-            e.preventDefault();
-            const name = document.getElementById('clientName').value.trim();
-            const eventType = document.getElementById('eventType').value;
-            const eventDate = document.getElementById('eventDate').value;
-            const location = document.getElementById('eventLocation').value.trim() || 'Not specified';
-            const notes = document.getElementById('eventNotes').value.trim() || 'None';
-
-            const message = `*New Booking Enquiry - Friend's Video's*%0A%0A` +
-                            `*Name:* ${encodeURIComponent(name)}%0A` +
-                            `*Event:* ${encodeURIComponent(eventType)}%0A` +
-                            `*Date:* ${encodeURIComponent(eventDate)}%0A` +
-                            `*Location:* ${encodeURIComponent(location)}%0A` +
-                            `*Requirements:* ${encodeURIComponent(notes)}`;
-
-            const phoneNumber = "919443463401";
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-        }
-    </script>
+    // Discourage casual image dragging/context-menu use; this is not copy-proof protection.
+    document.addEventListener("contextmenu", event => {
+      if (event.target.closest(".portfolio-card, .lightbox")) event.preventDefault();
+    });
+    document.addEventListener("dragstart", event => {
+      if (event.target.closest(".portfolio-card, .lightbox")) event.preventDefault();
+    });
+  </script>
 </body>
 </html>
